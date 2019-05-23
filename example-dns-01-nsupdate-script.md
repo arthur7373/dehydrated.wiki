@@ -67,12 +67,13 @@ key "<keyname>" {
   algorithm hmac-sha512;
   secret "<key>";
 };
-zone "_acme-challenge.<domain>" {
+zone "_acme-challenge.example.net" {
   type master;
-  file "/var/cache/bind/_acme-challenge.<domain>";
+  file "/etc/bind/_acme-challenge.example.net";
   masterfile-format text;
   allow-update { key "<keyname>"; };
 };
+
 ~~~
 
 This is a secure approach because each host will have its own key, and hence can only obtain certificates for those domains you have explicitly authorized it for. Use /dev/random as an argument for dnssec-keygen for key generation to increase security further.

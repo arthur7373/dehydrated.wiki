@@ -1,6 +1,8 @@
 # Example hook script using **Dynamic DNS update utility** for _dns-01_ challenge
-
 This hook script uses the nsupdate utility from the bind package to solve dns-01 challenges.
+
+cd /opt/dehydrated 
+nano hook2
 
 ## Code
 
@@ -15,7 +17,7 @@ set -e
 set -u
 set -o pipefail
 
-NSUPDATE="nsupdate -k /path/to/Kdnsupdatekey.private"
+NSUPDATE="nsupdate -k /opt/dehydrated/Kdnsupdatekey.private"
 DNSSERVER="127.0.0.1"
 TTL=300
 
@@ -44,7 +46,14 @@ esac
 exit 0
 ```
 
-The file `/path/to/Kdnsupdatekey.private` looks like this:
+chmod +x hook2
+ln -s  /opt/dehydrated/hook2 /usr/local/bin/hook2
+
+
+nano /opt/dehydrated/Kdnsupdatekey.private
+
+
+The file `/opt/dehydrated/Kdnsupdatekey.private` looks like this:
 
 ```
 key "<keyname>" {
@@ -53,11 +62,21 @@ key "<keyname>" {
 };
 ```
 
-To avoid making your entire production DNS subject to dynamic DNS updates, then for each certificate domain you want:
+To avoid making your entire production DNS subject to dynamic DNS updates, 
+then for each certificate domain you want:
 
 1. In your main DNS infrastructure create a delegation: `_acme-challenge.<domain>. NS <your-nameserver>.`
 2. Create a new zone `_acme-challenge.<domain>` on `<your-nameserver>`, with an empty zonefile (just an SOA and NS record), writeable by the nameserver
-3. Create a new TSIG key: `dnssec-keygen -r /dev/urandom -a hmac-sha512 -b 128 -n HOST <keyname>`
+```
+nano /etc/bind/_acme-challenge.<domain>
+chown bind:bind /etc/bind/_acme-challenge.<domain>
+systemctl restart bind9
+```
+3. Create a new TSIG key: 
+```
+dnssec-keygen -r /dev/urandom -a hmac-sha512 -b 128 -n HOST <keyname>
+```
+
 4. Enable dynamic updates on the `_acme-challenge.<domain>` zone with this key
 
 e.g. for bind9:

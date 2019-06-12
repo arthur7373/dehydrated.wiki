@@ -11,6 +11,11 @@ Check the cert at SMTP server
 
 `openssl s_client -showcerts -connect <mailserver>:465`
 
+`openssl s_client -connect <mailserver>:465`
+
+`openssl s_client -connect <mailserver>:25 -starttls smtp`
+
+
 
 
 

@@ -8,7 +8,7 @@
 # Requirements:
 # 1. Install "rsync" & "openssl"  packages
 # 2. Optionally install "mailutils" package to send report to "MAIL2" address.
-#    NOTE! Since possibly 'postfix' will be installed, you might want to confgure it for local use only
+#    NOTE! Since possibly 'postfix' will be installed, you might want to configure it for local use only
 #     by changing interfaces line to look this way: "inet_interfaces = loopback-only" 
 #     in "/etc/postfix/main.cf" and running "/etc/init.d/postfix reload"
 #    Also make sure to uncomment appropriate 2 lines below, where "MAIL2" appears
@@ -42,7 +42,7 @@ fi
 LECERT_KEYPATH=/etc/ssl/lecert/.ssh/id_rsa
 LECERT_SSH_USR="lec-cl-"${2}
 LECERT_SSH_PORT=22
-LECERT_SERVER=lecert.asnet.am
+LECERT_SERVER=
 LECERT_CERTDIR=./star.${1}
 SERVICE2RELOAD=${3}
 # MAIL2=

@@ -21,7 +21,7 @@
 #    to be installed for user "${LECERT_SSH_USR}" in  "~/.ssh/authorized_keys"
 #
 # 5. Add cron job to update certificate:
-#    #Check Wildcard Certificate Update each Monday at 3:20
+#    # Check Wildcard Certificate Update each Monday at 3:20
 #    20 3 * * 1 /usr/local/bin/rsync-lecert-cl <domain_name> <client_name> [service_to_reload]
 #
 #
@@ -41,11 +41,11 @@ fi
 # Define some variables
 LECERT_KEYPATH=/etc/ssl/lecert/.ssh/id_rsa
 LECERT_SSH_USR="lec-cl-"${2}
-LECERT_SSH_PORT=22022
+LECERT_SSH_PORT=22
 LECERT_SERVER=lecert.asnet.am
 LECERT_CERTDIR=./star.${1}
 SERVICE2RELOAD=${3}
-MAIL2=arthur@sci.am
+# MAIL2=
 LOCAL_CERTPATH=/etc/ssl/lecert
 REPFILE=/tmp/rsrep2send.${1}
 RSYNCTMPFILE=/tmp/rsync-tmp.${1}
@@ -124,9 +124,10 @@ done
 # end of for cycle
 IFS=' ' # reset to default value after usage
 
-#Send report by mail
-cat $REPFILE | mail -s "LECERT: ${1} Wildcard Certificate Update report on $(hostname) - $(date)" $MAIL2 
+# Send report by mail
+# cat $REPFILE | mail -s "LECERT: ${1} Wildcard Certificate Update report on $(hostname) - $(date)" $MAIL2 
 
 rm -f $RSYNCTMPFILE
 rm -f $REPFILE
+
 </code></pre>

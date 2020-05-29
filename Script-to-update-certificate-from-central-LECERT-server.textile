@@ -34,7 +34,7 @@ echo "Script to update given certificate from central LECERT server (Client vers
 echo "    Usage: $0 <domain_name>" "<client_name>" "[service_to_reload:service_to_reload:service_to_reload]"
 echo "           2nd parameter - is LECERT rsync client username"
 echo "           3rd parameter - [service_to_reload] can be given as several services separated by :"
-echo "                           valid [service_to_reload] - apache2, nginx, dovecot, postfix"
+echo "                           valid [service_to_reload] - apache2, httpd, nginx, dovecot, postfix"
 exit
 fi
 

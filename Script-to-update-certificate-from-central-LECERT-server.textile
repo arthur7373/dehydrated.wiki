@@ -1,3 +1,4 @@
+<pre><code>
 #!/bin/bash
 #
 # Script to update certificate from central cert server
@@ -128,3 +129,5 @@ IFS=' ' # reset to default value after usage
 
 rm -f $RSYNCTMPFILE
 rm -f $REPFILE
+
+</code></pre>
